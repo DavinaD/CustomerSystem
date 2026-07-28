@@ -1,9 +1,8 @@
-import axios from 'axios'
 import { CustomerApiService } from './CustomerApiService'
-import { apiConfig } from '@/config/api'
 
 /**
  * 真实接口实现（对接 SpringBoot）
+ * 当前 GitHub Pages 静态原型临时禁用所有 axios 网络请求，页面统一使用 MockCustomerApiService。
  *
  * 【后期手动修改项1】接口请求地址的配置化
  * 原因：原型中为模拟数据，未真正调用后端 SpringBoot 接口。
@@ -13,45 +12,49 @@ import { apiConfig } from '@/config/api'
 export class CustomerApiServiceImpl extends CustomerApiService {
   constructor() {
     super()
-    this.apiBaseUrl = apiConfig.baseURL
-    this.http = axios.create({
-      baseURL: this.apiBaseUrl,
-      timeout: apiConfig.timeout,
-      headers: { 'Content-Type': 'application/json' },
-    })
-
-    this.http.interceptors.response.use(
-      (res) => res.data,
-      (error) => {
-        const message =
-          error.response?.data?.message ||
-          error.message ||
-          '接口请求失败，请稍后重试'
-        const err = new Error(message)
-        err.code = error.response?.data?.code || 'API_ERROR'
-        err.status = error.response?.status
-        throw err
-      },
-    )
+    /*
+     * 静态发布临时禁用：
+     *
+     * this.apiBaseUrl = apiConfig.baseURL
+     * this.http = axios.create({
+     *   baseURL: this.apiBaseUrl,
+     *   timeout: apiConfig.timeout,
+     *   headers: { 'Content-Type': 'application/json' },
+     * })
+     *
+     * this.http.interceptors.response.use(
+     *   (res) => res.data,
+     *   (error) => {
+     *     const message =
+     *       error.response?.data?.message ||
+     *       error.message ||
+     *       '接口请求失败，请稍后重试'
+     *     const err = new Error(message)
+     *     err.code = error.response?.data?.code || 'API_ERROR'
+     *     err.status = error.response?.status
+     *     throw err
+     *   },
+     * )
+     */
   }
 
-  async list(params) {
-    return this.http.get('/customers', { params })
+  async list(_params) {
+    throw new Error('静态原型已禁用真实客户列表接口，请使用模拟数据服务')
   }
 
-  async getById(id) {
-    return this.http.get(`/customers/${id}`)
+  async getById(_id) {
+    throw new Error('静态原型已禁用真实客户详情接口，请使用模拟数据服务')
   }
 
-  async save(payload) {
-    return this.http.post('/customers', payload)
+  async save(_payload) {
+    throw new Error('静态原型已禁用真实新增接口，请使用模拟数据服务')
   }
 
-  async update(id, payload) {
-    return this.http.put(`/customers/${id}`, payload)
+  async update(_id, _payload) {
+    throw new Error('静态原型已禁用真实更新接口，请使用模拟数据服务')
   }
 
-  async delete(id) {
-    return this.http.delete(`/customers/${id}`)
+  async delete(_id) {
+    throw new Error('静态原型已禁用真实删除接口，请使用模拟数据服务')
   }
 }
